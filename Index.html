@@ -1,0 +1,1371 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07130e">
+<title>Jayden's Football Escape</title>
+
+<style>
+:root {
+  --bg: #07130e;
+  --panel: #10251a;
+  --green: #b7ff3c;
+  --green2: #78d91b;
+  --gold: #ffd166;
+  --white: #f5f7f2;
+  --muted: #9aafa0;
+  --red: #ff6262;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at top, #1b442b 0%, transparent 55%),
+    linear-gradient(160deg, #07130e, #020805);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .08;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 70px,
+      #ffffff 71px,
+      transparent 72px
+    );
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(100% - 28px, 720px);
+  margin: 0 auto;
+  padding: 20px 0 40px;
+  position: relative;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.brand {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.sound-button {
+  background: #193322;
+  color: white;
+  border: 1px solid #34563d;
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 10px 30px;
+}
+
+.stadium {
+  position: relative;
+  margin: 0 auto 25px;
+  width: 180px;
+  height: 130px;
+  border: 2px solid #47794a;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #173e26 0,
+      #173e26 20px,
+      #1d4b2d 20px,
+      #1d4b2d 40px
+    );
+  transform: perspective(200px) rotateX(18deg);
+  box-shadow:
+    0 0 35px #6fff3530,
+    inset 0 0 20px #00000080;
+}
+
+.stadium::before {
+  content: "";
+  position: absolute;
+  inset: 20px 30px;
+  border: 2px solid #aaff6c80;
+  border-radius: 50%;
+}
+
+.stadium::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #aaff6c80;
+  border-radius: 50%;
+  top: 48px;
+  left: 73px;
+}
+
+.ball {
+  position: absolute;
+  z-index: 2;
+  font-size: 48px;
+  top: 35px;
+  left: 66px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 8px #0008);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-12px) rotate(12deg); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(35px, 9vw, 65px);
+  line-height: .95;
+  font-weight: 1000;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+h1 span {
+  display: block;
+  color: var(--green);
+}
+
+.subtitle {
+  max-width: 470px;
+  margin: 20px auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.primary {
+  width: 100%;
+  max-width: 390px;
+  padding: 17px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--green), var(--green2));
+  color: #07130e;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: .5px;
+  box-shadow: 0 8px 25px #82ff3030;
+  transition: transform .15s, filter .15s;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.primary:active {
+  transform: scale(.98);
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid #34563d;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+}
+
+.card {
+  background: linear-gradient(145deg, #12291b, #0b1b12);
+  border: 1px solid #294833;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 15px 40px #0004;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.progress-header strong {
+  color: var(--green);
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 20px;
+  background: #263d2c;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green2), var(--gold));
+  border-radius: 20px;
+  transition: width .5s ease;
+}
+
+.level-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.level-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #294833;
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.level-label small {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.level-label h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.question {
+  font-size: clamp(19px, 5vw, 25px);
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 20px 0;
+}
+
+.answers {
+  display: grid;
+  gap: 11px;
+}
+
+.answer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  background: #182f20;
+  color: var(--white);
+  border: 1px solid #34563d;
+  border-radius: 12px;
+  padding: 15px;
+  transition: background .2s, border .2s, transform .2s;
+}
+
+.answer:hover {
+  background: #25462e;
+  border-color: var(--green);
+  transform: translateX(3px);
+}
+
+.answer-letter {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #294833;
+  color: var(--green);
+  font-weight: 900;
+}
+
+.answer.correct {
+  border-color: var(--green);
+  background: #1c4926;
+}
+
+.answer.wrong {
+  border-color: var(--red);
+  background: #492020;
+  animation: shake .3s;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.feedback {
+  min-height: 52px;
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #08150d;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.feedback.good {
+  color: var(--green);
+  border: 1px solid #47794a;
+}
+
+.feedback.bad {
+  color: #ff9a9a;
+  border: 1px solid #703c3c;
+}
+
+.next-button {
+  margin-top: 15px;
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.badge {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #10251a;
+  border: 1px solid #294833;
+  color: #42604a;
+  font-size: 25px;
+  position: relative;
+}
+
+.badge.earned {
+  color: var(--gold);
+  border-color: #9e7b35;
+  background: linear-gradient(145deg, #4d3a16, #1e291a);
+  box-shadow: 0 0 18px #ffd16620;
+}
+
+.badge.earned::after {
+  content: "✓";
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #587060;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.final-screen {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.trophy {
+  font-size: 75px;
+  animation: float 2s infinite;
+}
+
+.final-title {
+  color: var(--gold);
+  font-size: clamp(30px, 8vw, 48px);
+  font-weight: 1000;
+  margin: 15px 0;
+}
+
+.secret {
+  margin: 25px 0;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #42320e, #1b2c18);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 0 35px #ffd16625;
+}
+
+.secret-label {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.secret-location {
+  font-size: clamp(30px, 8vw, 48px);
+  font-weight: 1000;
+  line-height: 1.1;
+  color: #fff3c4;
+  text-shadow: 0 0 20px #ffd16640;
+}
+
+.sinterklaas {
+  color: var(--gold);
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 9px;
+  height: 13px;
+  z-index: 100;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-top: 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .question {
+    margin: 17px 0;
+  }
+
+  .answer {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .badges {
+    gap: 7px;
+  }
+
+  .badge {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="topbar">
+    <div class="brand">⚽ FOOTBALL ESCAPE</div>
+    <button class="sound-button" id="soundButton">
+      🔊 GELUID AAN
+    </button>
+  </header>
+
+  <!-- STARTSCHERM -->
+  <section id="startScreen">
+
+    <div class="hero">
+
+      <div class="stadium">
+        <div class="ball">⚽</div>
+      </div>
+
+      <div class="eyebrow">SINTERKLAAS SPECIAL</div>
+
+      <h1>JAYDEN'S
+        <span>FOOTBALL</span>
+        ESCAPE
+      </h1>
+
+      <p class="subtitle">
+        Sinterklaas heeft een geheim.
+        Jouw cadeaus zijn verstopt en alleen
+        een echte voetbalkampioen kan ze vinden.
+        <br><br>
+        <span class="gold">
+          10 levels. 10 goede antwoorden.
+          1 geheime locatie.
+        </span>
+      </p>
+
+      <button class="primary" id="startButton">
+        START DE CHALLENGE ⚽
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- SPELSCHERM -->
+  <section id="gameScreen" class="hidden">
+
+    <div class="card">
+
+      <div class="progress-header">
+        <span id="levelCounter">LEVEL 1 / 10</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="level-label">
+        <div class="level-number" id="levelNumber">1</div>
+        <div>
+          <small id="levelCategory">DE VOETBALFAN</small>
+          <h2>Bewijs jezelf, Jayden!</h2>
+        </div>
+      </div>
+
+      <div class="question" id="questionText"></div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="feedback" id="feedback">
+        Kies het juiste antwoord om verder te komen.
+      </div>
+
+      <button class="primary next-button hidden" id="nextButton">
+        VOLGEND LEVEL →
+      </button>
+
+    </div>
+
+    <div class="badges" id="badges"></div>
+
+    <div style="text-align:center">
+      <button class="secondary" id="resetButton">
+        Spel opnieuw beginnen
+      </button>
+    </div>
+
+  </section>
+
+  <!-- FINALE -->
+  <section id="finalScreen" class="hidden">
+
+    <div class="card final-screen">
+
+      <div class="trophy">🏆</div>
+
+      <div class="eyebrow">MISSION COMPLETE</div>
+
+      <div class="final-title">
+        JAYDEN<br>
+        JIJ BENT DE KAMPIOEN!
+      </div>
+
+      <p class="subtitle">
+        Alle 10 levels gehaald!
+        Je hebt bewezen dat je een echte
+        voetbalkenner bent.
+        <br><br>
+        Maar Sinterklaas heeft nog één
+        laatste geheim voor jou...
+      </p>
+
+      <div class="badges" id="finalBadges"></div>
+
+      <button class="primary" id="revealButton">
+        ONTHUL DE GEHEIME LOCATIE 🎁
+      </button>
+
+      <div id="secretBox" class="secret hidden">
+
+        <div class="sinterklaas">🎁 🎅 🎁</div>
+
+        <div class="secret-label">
+          JOUW CADEAUS LIGGEN...
+        </div>
+
+        <div class="secret-location" id="secretLocation"></div>
+
+        <p style="color:#ffe8a6;line-height:1.6">
+          Ga snel kijken, kampioen!
+          Sinterklaas heeft iets voor jou
+          achtergelaten.
+        </p>
+
+      </div>
+
+      <button class="primary hidden" id="missionButton">
+        IK GA MIJN CADEAUS ZOEKEN!
+      </button>
+
+      <div id="missionComplete" class="hidden">
+        <div class="final-title" style="font-size:30px">
+          MISSION COMPLETE!
+        </div>
+        <div class="sinterklaas">
+          Fijne pakjesavond, Jayden! 🎅
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+    JAYDEN'S SINTERKLAAS FOOTBALL CHALLENGE
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   JAYDEN'S FOOTBALL ESCAPE
+   Volledig gratis - geen externe libraries
+========================================= */
+
+const STORAGE_KEY = "jaydenFootballEscape2026";
+
+/*
+  De locatie wordt pas in de finale opgebouwd.
+  Let op: een HTML-bestand is geen beveiligde
+  omgeving. De locatie is verborgen tijdens
+  normaal spelen, maar iemand die de broncode
+  onderzoekt kan deze uiteindelijk vinden.
+*/
+
+const secretParts = ["TRAP", "KAST"];
+
+/* =========================================
+   VRAGEN
+========================================= */
+
+const questions = [
+  {
+    category: "DE VOETBALFAN",
+    question: "Welke club speelt zijn thuiswedstrijden in stadion De Kuip?",
+    answers: [
+      "Ajax",
+      "Feyenoord",
+      "PSV",
+      "FC Utrecht"
+    ],
+    correct: 1,
+    success: "GOAL! Je kent de Nederlandse stadions!",
+    wrong: "De Kuip ligt ergens anders. Probeer opnieuw!"
+  },
+
+  {
+    category: "DE SUPERSTER",
+    question: "Voor welk land speelt Kylian Mbappé op internationaal niveau?",
+    answers: [
+      "België",
+      "Portugal",
+      "Frankrijk",
+      "Spanje"
+    ],
+    correct: 2,
+    success: "WERELDKLASSE! Je kent de supersterren!",
+    wrong: "Mbappé moet nog even wachten. Nog een poging!"
+  },
+
+  {
+    category: "DE WK-KENNER",
+    question: "Welk land won het WK voetbal in 2022?",
+    answers: [
+      "Frankrijk",
+      "Brazilië",
+      "Argentinië",
+      "Duitsland"
+    ],
+    correct: 2,
+    success: "MESSI EN ARGENTINIË! Level gehaald!",
+    wrong: "Denk aan de finale tegen Frankrijk!"
+  },
+
+  {
+    category: "DE NEDERLANDSE TROTS",
+    question: "Welke Nederlandse club won in 1995 de Champions League?",
+    answers: [
+      "Feyenoord",
+      "Ajax",
+      "PSV",
+      "FC Twente"
+    ],
+    correct: 1,
+    success: "AJAX! Een legendarisch team!",
+    wrong: "Denk aan het team met jonge Patrick Kluivert!"
+  },
+
+  {
+    category: "DE VOETBALREGELS",
+    question: "Vanaf welke afstand wordt een penalty genomen?",
+    answers: [
+      "9 meter",
+      "10 meter",
+      "11 meter",
+      "12 meter"
+    ],
+    correct: 2,
+    success: "BINNENKANT PAAL! Perfect genomen!",
+    wrong: "De penaltyspot ligt op een vaste afstand!"
+  },
+
+  {
+    category: "DE CHAMPIONS LEAGUE",
+    question: "Welke club won de Champions League-finale van 2023?",
+    answers: [
+      "Real Madrid",
+      "Manchester City",
+      "Bayern München",
+      "Liverpool"
+    ],
+    correct: 1,
+    success: "CHAMPIONS! Manchester City!",
+    wrong: "Denk aan de finale tegen Inter Milan!"
+  },
+
+  {
+    category: "DE ORANJE-LEGENDES",
+    question: "Wie maakte de beroemde volley in de EK-finale van 1988 voor Nederland?",
+    answers: [
+      "Ruud Gullit",
+      "Dennis Bergkamp",
+      "Marco van Basten",
+      "Ronald Koeman"
+    ],
+    correct: 2,
+    success: "WAT EEN GOAL! Marco van Basten!",
+    wrong: "Een van de mooiste goals uit de Nederlandse geschiedenis!"
+  },
+
+  {
+    category: "DE TRANSFERKONING",
+    question: "Welke speler maakte in 2017 de recordtransfer van Barcelona naar Paris Saint-Germain?",
+    answers: [
+      "Lionel Messi",
+      "Neymar",
+      "Luis Suárez",
+      "Kylian Mbappé"
+    ],
+    correct: 1,
+    success: "NEYMAR! Een transfer van wereldklasse!",
+    wrong: "Denk aan de Braziliaanse superster!"
+  },
+
+  {
+    category: "DE VOETBALTACTIEK",
+    question: "Wanneer staat een speler in buitenspelpositie?",
+    answers: [
+      "Wanneer hij op de helft van de tegenstander staat",
+      "Wanneer hij dichter bij de doellijn van de tegenstander staat dan de bal én de op één na laatste tegenstander, op het moment dat een teamgenoot de bal speelt",
+      "Wanneer hij achter de verdediging staat, ongeacht de positie van de bal",
+      "Wanneer hij de bal ontvangt in het strafschopgebied"
+    ],
+    correct: 1,
+    success: "VAR CHECK... GOAL! Jij kent de regels!",
+    wrong: "Denk goed na over de positie van de bal én verdedigers!"
+  },
+
+  {
+    category: "DE GROTE FINALE",
+    question: "Welke club won de Champions League-finale van 2005, nadat ze bij rust met 3-0 achterstond tegen AC Milan?",
+    answers: [
+      "Chelsea",
+      "Manchester United",
+      "Liverpool",
+      "Arsenal"
+    ],
+    correct: 2,
+    success: "LIVERPOOL! De Miracle of Istanbul!",
+    wrong: "Denk aan de spectaculaire comeback in Istanbul!"
+  }
+];
+
+/* =========================================
+   SPELSTATUS
+========================================= */
+
+let state = {
+  current: 0,
+  completed: 0,
+  unlocked: false,
+  revealed: false,
+  sound: true,
+  answered: false
+};
+
+function saveState() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        current: state.current,
+        completed: state.completed,
+        unlocked: state.unlocked,
+        revealed: state.revealed
+      })
+    );
+  } catch (error) {
+    console.warn("Voortgang kon niet worden opgeslagen.");
+  }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+      const parsed = JSON.parse(saved);
+
+      if (
+        Number.isInteger(parsed.current) &&
+        Number.isInteger(parsed.completed)
+      ) {
+        state.current = Math.min(
+          Math.max(parsed.current, 0),
+          questions.length
+        );
+
+        state.completed = Math.min(
+          Math.max(parsed.completed, 0),
+          questions.length
+        );
+
+        state.unlocked =
+          state.completed === questions.length &&
+          parsed.unlocked === true;
+
+        state.revealed =
+          state.unlocked &&
+          parsed.revealed === true;
+      }
+    }
+  } catch (error) {
+    console.warn("Opgeslagen voortgang kon niet worden geladen.");
+  }
+}
+
+/* =========================================
+   ELEMENTEN
+========================================= */
+
+const startScreen = document.getElementById("startScreen");
+const gameScreen = document.getElementById("gameScreen");
+const finalScreen = document.getElementById("finalScreen");
+
+const startButton = document.getElementById("startButton");
+const nextButton = document.getElementById("nextButton");
+const revealButton = document.getElementById("revealButton");
+const missionButton = document.getElementById("missionButton");
+
+const questionText = document.getElementById("questionText");
+const answersContainer = document.getElementById("answers");
+const feedback = document.getElementById("feedback");
+
+const levelCounter = document.getElementById("levelCounter");
+const progressPercent = document.getElementById("progressPercent");
+const progressFill = document.getElementById("progressFill");
+
+const levelNumber = document.getElementById("levelNumber");
+const levelCategory = document.getElementById("levelCategory");
+
+const badges = document.getElementById("badges");
+const finalBadges = document.getElementById("finalBadges");
+
+const soundButton = document.getElementById("soundButton");
+
+/* =========================================
+   GELUID
+========================================= */
+
+let audioContext = null;
+
+function playTone(frequency, duration, type = "sine") {
+  if (!state.sound) return;
+
+  try {
+    if (!audioContext) {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(
+      0.12,
+      audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+  } catch (error) {
+    // De app blijft werken wanneer geluid niet beschikbaar is.
+  }
+}
+
+function playGoal() {
+  playTone(523, 0.15);
+  setTimeout(() => playTone(659, 0.15), 130);
+  setTimeout(() => playTone(784, 0.3), 260);
+}
+
+function playWrong() {
+  playTone(180, 0.25, "triangle");
+}
+
+/* =========================================
+   SCHERMEN
+========================================= */
+
+function showStart() {
+  startScreen.classList.remove("hidden");
+  gameScreen.classList.add("hidden");
+  finalScreen.classList.add("hidden");
+}
+
+function showGame() {
+  startScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  finalScreen.classList.add("hidden");
+
+  renderQuestion();
+}
+
+function showFinal() {
+  startScreen.classList.add("hidden");
+  gameScreen.classList.add("hidden");
+  finalScreen.classList.remove("hidden");
+
+  renderFinal();
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
+function renderBadges(target, amount) {
+  target.innerHTML = "";
+
+  for (let i = 0; i < questions.length; i++) {
+    const badge = document.createElement("div");
+
+    badge.className = "badge";
+
+    if (i < amount) {
+      badge.classList.add("earned");
+    }
+
+    badge.textContent = "⚽";
+    badge.title = "Level " + (i + 1);
+
+    target.appendChild(badge);
+  }
+}
+
+/* =========================================
+   VRAAG WEERGEVEN
+========================================= */
+
+function renderQuestion() {
+  if (state.completed >= questions.length) {
+    state.unlocked = true;
+    saveState();
+    showFinal();
+    return;
+  }
+
+  const question = questions[state.current];
+
+  state.answered = false;
+
+  levelCounter.textContent =
+    "LEVEL " + (state.current + 1) + " / " + questions.length;
+
+  levelNumber.textContent = state.current + 1;
+  levelCategory.textContent = question.category;
+
+  questionText.textContent = question.question;
+
+  const percent = Math.round(
+    (state.completed / questions.length) * 100
+  );
+
+  progressPercent.textContent = percent + "%";
+  progressFill.style.width = percent + "%";
+
+  feedback.textContent =
+    "Kies het juiste antwoord om verder te komen.";
+
+  feedback.className = "feedback";
+
+  nextButton.classList.add("hidden");
+
+  answersContainer.innerHTML = "";
+
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+
+    button.className = "answer";
+
+    const letter = document.createElement("span");
+    letter.className = "answer-letter";
+    letter.textContent = String.fromCharCode(65 + index);
+
+    const text = document.createElement("span");
+    text.textContent = answer;
+
+    button.appendChild(letter);
+    button.appendChild(text);
+
+    button.addEventListener("click", () => {
+      checkAnswer(index, button);
+    });
+
+    answersContainer.appendChild(button);
+  });
+
+  renderBadges(badges, state.completed);
+
+  saveState();
+}
+
+/* =========================================
+   ANTWOORD CONTROLEREN
+========================================= */
+
+function checkAnswer(selected, button) {
+  if (state.answered) return;
+
+  const question = questions[state.current];
+  const allButtons = answersContainer.querySelectorAll(".answer");
+
+  if (selected === question.correct) {
+    state.answered = true;
+
+    button.classList.add("correct");
+
+    allButtons.forEach(btn => {
+      btn.disabled = true;
+    });
+
+    state.completed = state.current + 1;
+
+    feedback.textContent =
+      "⚽ " + question.success;
+
+    feedback.className = "feedback good";
+
+    playGoal();
+
+    renderBadges(badges, state.completed);
+
+    progressPercent.textContent =
+      Math.round(
+        (state.completed / questions.length) * 100
+      ) + "%";
+
+    progressFill.style.width =
+      (state.completed / questions.length) * 100 + "%";
+
+    if (state.completed === questions.length) {
+      state.unlocked = true;
+
+      nextButton.textContent =
+        "NAAR DE GROTE FINALE 🏆";
+    } else {
+      nextButton.textContent =
+        "VOLGEND LEVEL →";
+    }
+
+    nextButton.classList.remove("hidden");
+
+    saveState();
+
+  } else {
+    button.classList.add("wrong");
+
+    feedback.textContent =
+      "❌ " + question.wrong;
+
+    feedback.className = "feedback bad";
+
+    playWrong();
+
+    setTimeout(() => {
+      button.classList.remove("wrong");
+    }, 500);
+  }
+}
+
+/* =========================================
+   VOLGEND LEVEL
+========================================= */
+
+function nextLevel() {
+  if (!state.answered) return;
+
+  if (state.completed >= questions.length) {
+    state.unlocked = true;
+    saveState();
+    showFinal();
+    return;
+  }
+
+  state.current = state.completed;
+
+  playTone(440, 0.1);
+
+  renderQuestion();
+}
+
+/* =========================================
+   FINALE
+========================================= */
+
+function renderFinal() {
+  if (state.completed !== questions.length) {
+    showGame();
+    return;
+  }
+
+  state.unlocked = true;
+
+  renderBadges(finalBadges, questions.length);
+
+  revealButton.classList.remove("hidden");
+  document.getElementById("secretBox").classList.add("hidden");
+  missionButton.classList.add("hidden");
+  document.getElementById("missionComplete").classList.add("hidden");
+
+  if (state.revealed) {
+    revealSecret(false);
+  }
+
+  saveState();
+}
+
+function revealSecret(playCelebration = true) {
+  if (state.completed !== questions.length) {
+    return;
+  }
+
+  state.unlocked = true;
+  state.revealed = true;
+
+  const location = secretParts.join(" ");
+
+  document.getElementById("secretLocation").textContent =
+    location;
+
+  document.getElementById("secretBox").classList.remove("hidden");
+
+  revealButton.classList.add("hidden");
+
+  missionButton.classList.remove("hidden");
+
+  saveState();
+
+  if (playCelebration) {
+    playGoal();
+    createConfetti();
+  }
+}
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+function createConfetti() {
+  const symbols = ["⚽", "🎁", "★", "✦"];
+
+  for (let i = 0; i < 45; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+
+    piece.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    piece.style.fontSize =
+      (12 + Math.random() * 18) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 5000);
+  }
+}
+
+/* =========================================
+   OPNIEUW BEGINNEN
+========================================= */
+
+function resetGame() {
+  const confirmed = confirm(
+    "Weet je zeker dat je helemaal opnieuw wilt beginnen?"
+  );
+
+  if (!confirmed) return;
+
+  state.current = 0;
+  state.completed = 0;
+  state.unlocked = false;
+  state.revealed = false;
+  state.answered = false;
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {}
+
+  showStart();
+}
+
+/* =========================================
+   KNOPPEN
+========================================= */
+
+startButton.addEventListener("click", () => {
+  playTone(440, 0.1);
+  showGame();
+});
+
+nextButton.addEventListener("click", nextLevel);
+
+revealButton.addEventListener("click", () => {
+  revealSecret(true);
+});
+
+missionButton.addEventListener("click", () => {
+  missionButton.classList.add("hidden");
+
+  document.getElementById("missionComplete")
+    .classList.remove("hidden");
+
+  playGoal();
+});
+
+document.getElementById("resetButton")
+  .addEventListener("click", resetGame);
+
+soundButton.addEventListener("click", () => {
+  state.sound = !state.sound;
+
+  soundButton.textContent = state.sound
+    ? "🔊 GELUID AAN"
+    : "🔇 GELUID UIT";
+
+  if (state.sound) {
+    playTone(440, 0.1);
+  }
+});
+
+/* =========================================
+   APP STARTEN
+========================================= */
+
+function init() {
+  loadState();
+
+  if (state.completed === questions.length) {
+    state.unlocked = true;
+    showFinal();
+  } else {
+    showStart();
+  }
+}
+
+init();
+
+</script>
+
+</body>
+</html>
